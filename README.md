@@ -94,6 +94,54 @@ Add the following to your `AndroidManifest.xml` inside the `<activity>` tag to a
 
 You can customize the `mimeType` to match the types of content you want to receive (e.g., `text/*`, `image/*`, `video/*`, `*/*`).
 
+#### Plugin options
+
+<docgen-config>
+<!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
+
+Configuration for the Share Target plugin.
+
+| Prop                     | Type                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Default           | Since  |
+| ------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------ |
+| **`appGroupId`**         | <code>string</code>  | iOS only. The App Group identifier shared with your Share Extension. The plugin reads the shared data from `UserDefaults` of this App Group.                                                                                                                                                                                                                                                                                                                                                                         |                   | 0.1.0  |
+| **`cleanupSharedFiles`** | <code>boolean</code> | Android only. Whether the plugin cleans up its copies of shared files under the app cache directory `shared_files`. The cleanup runs once per app process, when the plugin first loads. It removes copies older than 24 hours and keeps at most the 50 newest. After that, the plugin does not delete copies for the rest of the process. Set to `false` to leave all deletion to your app. Android can still clear cache files under storage pressure, so move a copy to persistent storage if you need to keep it. | <code>true</code> | 8.0.70 |
+
+### Examples
+
+In `capacitor.config.json`:
+
+```json
+{
+  "plugins": {
+    "CapacitorShareTarget": {
+      "appGroupId": "group.com.yourcompany.app",
+      "cleanupSharedFiles": false
+    }
+  }
+}
+```
+
+In `capacitor.config.ts`:
+
+```ts
+/// <reference types="@capgo/capacitor-share-target" />
+
+import { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  plugins: {
+    CapacitorShareTarget: {
+      appGroupId: "group.com.yourcompany.app",
+      cleanupSharedFiles: false,
+    },
+  },
+};
+
+export default config;
+```
+
+</docgen-config>
+
 ### iOS
 
 For iOS, you need to create a Share Extension to receive shared content. This requires additional setup:
@@ -280,17 +328,17 @@ Event data received when content is shared to the application.
 
 Represents a file shared to the application.
 
-| Prop           | Type                | Description                                                                                                                             | Since |
-| -------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`uri`**      | <code>string</code> | The URI of the shared file. On Android/iOS this will be a file path or data URL. On web this will be a cached URL accessible via fetch. | 0.1.0 |
-| **`name`**     | <code>string</code> | The name of the shared file, with or without extension.                                                                                 | 0.1.0 |
-| **`mimeType`** | <code>string</code> | The MIME type of the shared file.                                                                                                       | 0.1.0 |
+| Prop           | Type                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Since |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **`uri`**      | <code>string</code> | The URI of the shared file. On Android/iOS this will be a file path or data URL. On web this will be a cached URL accessible via fetch. On Android, a file path points to a copy under the app cache directory `shared_files`. By default (`cleanupSharedFiles: true` in the plugin config), the plugin deletes copies older than 24 hours and keeps at most the 50 newest, once per app process when the plugin first loads. It does not delete copies after that, so delete each copy once you have processed it. | 0.1.0 |
+| **`name`**     | <code>string</code> | The name of the shared file, with or without extension.                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 0.1.0 |
+| **`mimeType`** | <code>string</code> | The MIME type of the shared file.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 0.1.0 |
 
 </docgen-api>
 
 ## Example
 
-On Android, successful copies live under the app cache directory `shared_files`. The plugin removes copies older than 24 hours and caps how many are kept. When `files[].uri` is a path under that directory, delete it after you finish processing so large shares do not fill storage. If copying fails, `files[].uri` may be the original content URI instead.
+On Android, successful copies live under the app cache directory `shared_files`. Once per app process, when the plugin first loads, it removes copies older than 24 hours and keeps at most the 50 newest. After that first cleanup, the plugin does not delete copies for the rest of that process, so a new share does not remove a path you already received. To turn off the plugin cleanup, set `cleanupSharedFiles: false` under `plugins.CapacitorShareTarget` in your Capacitor config. Android can still clear cache files under storage pressure, so move a copy to persistent storage if you need to keep it. When `files[].uri` is a path under that directory, delete it after you finish processing so large shares do not fill storage. If copying fails, `files[].uri` may be the original content URI instead.
 
 Here's a complete example of handling shared content in your app:
 

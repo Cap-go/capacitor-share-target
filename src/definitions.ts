@@ -10,6 +10,11 @@ export interface SharedFile {
    * The URI of the shared file. On Android/iOS this will be a file path or data URL.
    * On web this will be a cached URL accessible via fetch.
    *
+   * On Android, a file path points to a copy under the app cache directory `shared_files`.
+   * By default (`cleanupSharedFiles: true` in the plugin config), the plugin deletes copies older
+   * than 24 hours and keeps at most the 50 newest, once per app process when the plugin first
+   * loads. It does not delete copies after that, so delete each copy once you have processed it.
+   *
    * @since 0.1.0
    */
   uri: string;
