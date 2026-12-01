@@ -94,6 +94,51 @@ Add the following to your `AndroidManifest.xml` inside the `<activity>` tag to a
 
 You can customize the `mimeType` to match the types of content you want to receive (e.g., `text/*`, `image/*`, `video/*`, `*/*`).
 
+#### Plugin options
+
+<docgen-config>
+<!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
+
+Configuration for the Share Target plugin.
+
+| Prop                     | Type                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Default           | Since  |
+| ------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------ |
+| **`cleanupSharedFiles`** | <code>boolean</code> | Android only. Whether the plugin cleans up its copies of shared files under the app cache directory `shared_files`. The cleanup runs once per app process, when the plugin first loads. It removes copies older than 24 hours and keeps at most the 50 newest. After that, the plugin does not delete copies for the rest of the process. Set to `false` to leave all deletion to your app. Android can still clear cache files under storage pressure, so move a copy to persistent storage if you need to keep it. | <code>true</code> | 8.0.70 |
+
+### Examples
+
+In `capacitor.config.json`:
+
+```json
+{
+  "plugins": {
+    "CapacitorShareTarget": {
+      "cleanupSharedFiles": false
+    }
+  }
+}
+```
+
+In `capacitor.config.ts`:
+
+```ts
+/// <reference types="@capgo/capacitor-share-target" />
+
+import { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  plugins: {
+    CapacitorShareTarget: {
+      cleanupSharedFiles: false,
+    },
+  },
+};
+
+export default config;
+```
+
+</docgen-config>
+
 ### iOS
 
 For iOS, you need to create a Share Extension to receive shared content. This requires additional setup:
