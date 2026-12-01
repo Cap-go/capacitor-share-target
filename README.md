@@ -290,7 +290,7 @@ Represents a file shared to the application.
 
 ## Example
 
-On Android, successful copies live under the app cache directory `shared_files`. Once per app process, when the plugin first loads, it removes copies older than 24 hours and keeps at most the 50 newest. It never deletes copies while the app is running, so a path you received stays readable until you delete it. To leave all deletion to your app, set `cleanupSharedFiles: false` under `plugins.CapacitorShareTarget` in your Capacitor config. When `files[].uri` is a path under that directory, delete it after you finish processing so large shares do not fill storage. If copying fails, `files[].uri` may be the original content URI instead.
+On Android, successful copies live under the app cache directory `shared_files`. Once per app process, when the plugin first loads, it removes copies older than 24 hours and keeps at most the 50 newest. After that first cleanup, the plugin does not delete copies for the rest of that process, so a new share does not remove a path you already received. To turn off the plugin cleanup, set `cleanupSharedFiles: false` under `plugins.CapacitorShareTarget` in your Capacitor config. Android can still clear cache files under storage pressure, so move a copy to persistent storage if you need to keep it. When `files[].uri` is a path under that directory, delete it after you finish processing so large shares do not fill storage. If copying fails, `files[].uri` may be the original content URI instead.
 
 Here's a complete example of handling shared content in your app:
 
