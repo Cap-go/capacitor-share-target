@@ -17,14 +17,35 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @CapacitorPlugin(name = "CapacitorShareTarget")
 public class CapacitorShareTargetPlugin extends Plugin {
 
     private static final String TAG = "CapacitorShareTarget";
     private static final String pluginVersion = "7.0.0";
-    private static final long SHARED_FILE_MAX_AGE_MS = 24L * 60 * 60 * 1000;
-    private static final int SHARED_FILE_MAX_COUNT = 50;
+    // A new activity in the same process loads the plugin again, so guard eviction per process.
+    private static final AtomicBoolean sharedFilesEvicted = new AtomicBoolean(false);
+
+    @Override
+    public void load() {
+        super.load();
+        // Evict old copies once per process, before this process copies any share. Doing it on
+        // every new share deleted copies the app had already received but not read yet (#68).
+        if (getConfig().getBoolean("cleanupSharedFiles", true) && sharedFilesEvicted.compareAndSet(false, true)) {
+            try {
+                File sharedFilesDir = new File(getContext().getCacheDir(), SharedFilesCache.DIR_NAME);
+                SharedFilesCache.evictStale(
+                    sharedFilesDir,
+                    System.currentTimeMillis(),
+                    SharedFilesCache.MAX_AGE_MS,
+                    SharedFilesCache.MAX_COUNT
+                );
+            } catch (Exception e) {
+                Log.w(TAG, "Could not evict stale share cache files", e);
+            }
+        }
+    }
 
     @Override
     protected void handleOnNewIntent(Intent intent) {
@@ -61,12 +82,6 @@ public class CapacitorShareTargetPlugin extends Plugin {
 
                 // Get files
                 JSArray files = new JSArray();
-                File sharedFilesDir = new File(getContext().getCacheDir(), "shared_files");
-                if (!sharedFilesDir.exists()) {
-                    sharedFilesDir.mkdirs();
-                }
-                evictStaleSharedFiles(sharedFilesDir);
-
                 if (Intent.ACTION_SEND.equals(action)) {
                     Uri fileUri;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -180,7 +195,7 @@ public class CapacitorShareTargetPlugin extends Plugin {
 
     private String copyFileToCache(Uri uri, String fileName) {
         try {
-            File cacheDir = new File(getContext().getCacheDir(), "shared_files");
+            File cacheDir = new File(getContext().getCacheDir(), SharedFilesCache.DIR_NAME);
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
@@ -216,41 +231,6 @@ public class CapacitorShareTargetPlugin extends Plugin {
     private void deleteShareCacheFile(File file) {
         if (!file.delete()) {
             Log.w(TAG, "Could not delete share cache file after copy failed");
-        }
-    }
-
-    private void evictStaleSharedFiles(File cacheDir) {
-        File[] entries = cacheDir.listFiles();
-        if (entries == null || entries.length == 0) {
-            return;
-        }
-
-        long now = System.currentTimeMillis();
-        ArrayList<File> retained = new ArrayList<>();
-        for (File entry : entries) {
-            if (!entry.isFile()) {
-                continue;
-            }
-            if (now - entry.lastModified() > SHARED_FILE_MAX_AGE_MS) {
-                if (!entry.delete()) {
-                    Log.w(TAG, "Could not delete stale share cache file");
-                }
-            } else {
-                retained.add(entry);
-            }
-        }
-
-        if (retained.size() <= SHARED_FILE_MAX_COUNT) {
-            return;
-        }
-
-        retained.sort((a, b) -> Long.compare(a.lastModified(), b.lastModified()));
-        int toRemove = retained.size() - SHARED_FILE_MAX_COUNT;
-        for (int i = 0; i < toRemove; i++) {
-            File entry = retained.get(i);
-            if (!entry.delete()) {
-                Log.w(TAG, "Could not delete excess share cache file");
-            }
         }
     }
 
