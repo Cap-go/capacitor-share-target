@@ -103,6 +103,7 @@ Configuration for the Share Target plugin.
 
 | Prop                     | Type                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Default           | Since  |
 | ------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------ |
+| **`appGroupId`**         | <code>string</code>  | iOS only. The App Group identifier shared with your Share Extension. The plugin reads the shared data from `UserDefaults` of this App Group.                                                                                                                                                                                                                                                                                                                                                                         |                   | 0.1.0  |
 | **`cleanupSharedFiles`** | <code>boolean</code> | Android only. Whether the plugin cleans up its copies of shared files under the app cache directory `shared_files`. The cleanup runs once per app process, when the plugin first loads. It removes copies older than 24 hours and keeps at most the 50 newest. After that, the plugin does not delete copies for the rest of the process. Set to `false` to leave all deletion to your app. Android can still clear cache files under storage pressure, so move a copy to persistent storage if you need to keep it. | <code>true</code> | 8.0.70 |
 
 ### Examples
@@ -113,6 +114,7 @@ In `capacitor.config.json`:
 {
   "plugins": {
     "CapacitorShareTarget": {
+      "appGroupId": "group.com.yourcompany.app",
       "cleanupSharedFiles": false
     }
   }
@@ -129,6 +131,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   plugins: {
     CapacitorShareTarget: {
+      appGroupId: "group.com.yourcompany.app",
       cleanupSharedFiles: false,
     },
   },

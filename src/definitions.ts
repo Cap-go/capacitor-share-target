@@ -1,31 +1,4 @@
-/// <reference types="@capacitor/cli" />
-
 import type { PluginListenerHandle } from '@capacitor/core';
-
-declare module '@capacitor/cli' {
-  export interface PluginsConfig {
-    /**
-     * Configuration for the Share Target plugin.
-     */
-    CapacitorShareTarget?: {
-      /**
-       * Android only. Whether the plugin cleans up its copies of shared files under the app cache
-       * directory `shared_files`.
-       *
-       * The cleanup runs once per app process, when the plugin first loads. It removes copies older
-       * than 24 hours and keeps at most the 50 newest. After that, the plugin does not delete copies
-       * for the rest of the process. Set to `false` to leave all deletion to your app. Android can
-       * still clear cache files under storage pressure, so move a copy to persistent storage if you
-       * need to keep it.
-       *
-       * @default true
-       * @since 8.0.70
-       * @example false
-       */
-      cleanupSharedFiles?: boolean;
-    };
-  }
-}
 
 /**
  * Represents a file shared to the application.
