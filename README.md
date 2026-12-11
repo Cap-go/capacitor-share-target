@@ -245,8 +245,6 @@ CapacitorShareTarget.addListener('shareReceived', (event) => {
 });
 ```
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -256,6 +254,8 @@ CapacitorShareTarget.addListener('shareReceived', (event) => {
 - [`@capgo/capacitor-file-sharer`](https://github.com/Cap-go/capacitor-file-sharer) ([docs](https://capgo.app/docs/plugins/file-sharer/)) — Send/export files out via OS share sheet with `capacitor-file-sharer`; receive files shared into your app with `capacitor-share-target`.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
