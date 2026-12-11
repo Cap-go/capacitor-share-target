@@ -247,6 +247,16 @@ CapacitorShareTarget.addListener('shareReceived', (event) => {
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-file-opener`](https://github.com/Cap-go/capacitor-file-opener) ([docs](https://capgo.app/docs/plugins/file-opener/)) — Receiving files, images, and text shared into your Capacitor app from other apps. Incoming counterpart to `capacitor-file-sharer`.
+- [`@capgo/capacitor-file-sharer`](https://github.com/Cap-go/capacitor-file-sharer) ([docs](https://capgo.app/docs/plugins/file-sharer/)) — Send/export files out via OS share sheet with `capacitor-file-sharer`; receive files shared into your app with `capacitor-share-target`.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`addListener('shareReceived', ...)`](#addlistenersharereceived-)
