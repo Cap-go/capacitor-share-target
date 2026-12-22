@@ -1,13 +1,17 @@
-# @capgo/capacitor-share-target
+# Capacitor Share Target Plugin: Receive Shared Content on iOS and Android
+
+<a id="capgocapacitor-share-target"></a>
 
 Let users share text, links, images and files from other apps straight into your Capacitor app, through the system share sheet on iOS and Android.
+
+`@capgo/capacitor-share-target` is a Capacitor plugin for iOS and Android, usable in Ionic and plain Capacitor apps. On Android it receives content through intent filters. On iOS it reads what your Share Extension saves to an App Group.
 
 <a href="https://capgo.app/?ref=plugin_share_target"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-share-target" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
 <div align="center">
   <p><b>Capgo</b>: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.</p>
   <h2><a href="https://capgo.app/register/?ref=plugin_share_target">➡️ Get started for free</a></h2>
-  <p>14-day unlimited free trial. No credit card required</p>
+  <p>14-day free trial</p>
 </div>
 
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_share_target) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-share-target` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-share-target to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_share_target) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_share_target)
@@ -36,7 +40,13 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **iOS**: reads content saved by your Share Extension through an App Group set as `appGroupId`.
 - **Platforms**: iOS and Android. iOS needs a Share Extension target. Not available on web.
 
-## Compatibility
+## Documentation
+
+Read the full [Capacitor Share Target plugin documentation](https://capgo.app/docs/plugins/share-target/) on the Capgo docs, or start with the [Capacitor Share Target getting started guide](https://capgo.app/docs/plugins/share-target/getting-started/).
+
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -48,20 +58,11 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+Upgrading an existing app from v8? Read [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you run the install command, because v9 needs Capacitor 9 installed in the same step.
 
-v9 of `@capgo/capacitor-share-target` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+<a id="install"></a>
 
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-share-target@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+## Install the Capacitor Share Target plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -84,7 +85,9 @@ npx cap sync
 
 ## Configuration
 
-### Android
+<a id="android"></a>
+
+### Android intent filters
 
 Add the following to your `AndroidManifest.xml` inside the `<activity>` tag to allow your app to receive shared content:
 
@@ -156,7 +159,9 @@ export default config;
 
 </docgen-config>
 
-### iOS
+<a id="ios"></a>
+
+### iOS Share Extension setup
 
 For iOS, you need to create a Share Extension to receive shared content. This requires additional setup:
 
@@ -227,7 +232,9 @@ class ShareViewController: UIViewController {
 
 For detailed instructions, see the [iOS Share Extension documentation](https://developer.apple.com/documentation/uikit/uiactivityviewcontroller).
 
-## Usage
+<a id="usage"></a>
+
+## Usage: listen for shared content
 
 ```typescript
 import { CapacitorShareTarget } from '@capgo/capacitor-share-target';
@@ -245,6 +252,19 @@ CapacitorShareTarget.addListener('shareReceived', (event) => {
 });
 ```
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-share-target` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-share-target@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -255,7 +275,9 @@ CapacitorShareTarget.addListener('shareReceived', (event) => {
 
 <!-- capgo-related-plugins:end -->
 
-## API
+<a id="api"></a>
+
+## Capacitor Share Target plugin API
 
 <docgen-index>
 
